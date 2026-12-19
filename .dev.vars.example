@@ -1,0 +1,29 @@
+# Copy this file to `.dev.vars` for local `wrangler dev` development.
+# NEVER commit `.dev.vars` or put real secrets in `wrangler.jsonc`.
+
+# Authentication mode override for local dev: "bearer" | "oauth" | "none"
+AUTH_MODE=bearer
+
+# ── Bearer Token Mode (AUTH_MODE=bearer) ───────────────────────────────
+# Single secret token (set in production via: npx wrangler secret put MCP_BEARER_TOKEN)
+MCP_BEARER_TOKEN=dev-local-secret-change-me
+# Optional comma-separated list for zero-downtime key rotation:
+# MCP_BEARER_TOKENS=token-v1,token-v2
+
+# ── OAuth 2.1 Resource Server Mode (AUTH_MODE=oauth) ───────────────────
+# Public URL of this Worker (e.g. https://ziwei-doushu-mcp.<account>.workers.dev)
+# MCP_RESOURCE_URL=https://ziwei-doushu-mcp.<account>.workers.dev
+# Authorization Server issuer URL (advertised in /.well-known/oauth-protected-resource)
+# OAUTH_ISSUER=https://auth.example.com
+# OAUTH_AUDIENCE=https://ziwei-doushu-mcp.<account>.workers.dev/mcp
+# OAUTH_REQUIRED_SCOPE=mcp:read
+# Option A: JWT verification via JWKS endpoint (RS256 / ES256)
+# OAUTH_JWKS_URL=https://auth.example.com/.well-known/jwks.json
+# Option B: Opaque token verification via RFC 7662 Introspection
+# OAUTH_INTROSPECTION_URL=https://auth.example.com/oauth/introspect
+# OAUTH_CLIENT_ID=your-introspection-client-id
+# OAUTH_CLIENT_SECRET=your-introspection-client-secret
+
+# ── CORS & Origin Configuration ────────────────────────────────────────
+# Comma-separated allowed origins or "*" (default "*")
+CORS_ALLOWED_ORIGINS=*
