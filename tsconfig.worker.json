@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "types": ["./mcp/worker-configuration.d.ts"],
+    "paths": {
+      "@/*": ["./*"],
+      "server-only": ["./mcp/shims/server-only.ts"]
+    }
+  },
+  "include": [
+    "mcp/**/*.ts",
+    "lib/ziwei/lunar-javascript.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next",
+    "research"
+  ]
+}

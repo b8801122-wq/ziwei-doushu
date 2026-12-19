@@ -3,6 +3,8 @@ node_modules/
 .vercel/
 .env*
 !.env.example
+.dev.vars
+.wrangler/
 dist/
 *.tsbuildinfo
 .DS_Store

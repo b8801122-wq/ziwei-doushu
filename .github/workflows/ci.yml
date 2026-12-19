@@ -27,3 +27,9 @@ jobs:
 
       - name: 排盘引擎回归
         run: npm test
+
+      - name: MCP Worker 类型检查
+        run: npm run mcp:typecheck
+
+      - name: MCP Server 集成测试
+        run: npm run mcp:test

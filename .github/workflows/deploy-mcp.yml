@@ -1,0 +1,46 @@
+name: Deploy MCP Worker
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'mcp/**'
+      - 'lib/ziwei/**'
+      - 'lib/classics/**'
+      - 'lib/nihai/**'
+      - 'wrangler.jsonc'
+      - 'tsconfig.worker.json'
+      - 'package.json'
+      - 'package-lock.json'
+
+concurrency:
+  group: deploy-mcp-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & Deploy Cloudflare Worker (ziwei-doushu-mcp)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify Worker types & tests
+        run: |
+          npm run mcp:typecheck
+          npm run mcp:test
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

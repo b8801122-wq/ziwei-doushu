@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ziwei-doushu-mcp",
+  "main": "mcp/index.ts",
+  "compatibility_date": "2026-12-19",
+  "compatibility_flags": ["nodejs_compat"],
+  "alias": {
+    "server-only": "./mcp/shims/server-only.ts"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "vars": {
+    // Supported modes: "bearer" (default, fail-closed) | "oauth" | "none"
+    "AUTH_MODE": "bearer",
+    // Comma-separated allowed browser origins or "*"
+    "CORS_ALLOWED_ORIGINS": "*"
+    // Optional OAuth 2.1 non-secret settings (when AUTH_MODE="oauth"):
+    // "MCP_RESOURCE_URL": "https://ziwei-doushu-mcp.<account>.workers.dev",
+    // "OAUTH_ISSUER": "https://auth.example.com",
+    // "OAUTH_AUDIENCE": "https://ziwei-doushu-mcp.<account>.workers.dev/mcp",
+    // "OAUTH_JWKS_URL": "https://auth.example.com/.well-known/jwks.json",
+    // "OAUTH_INTROSPECTION_URL": "https://auth.example.com/oauth/introspect",
+    // "OAUTH_REQUIRED_SCOPE": "mcp:read",
+    // "ALLOWED_HOSTNAMES": "ziwei-doushu-mcp.<account>.workers.dev"
+  }
+  // Secrets (NEVER hardcode here — set with `npx wrangler secret put <NAME>`):
+  // - MCP_BEARER_TOKEN (required when AUTH_MODE="bearer")
+  // - MCP_BEARER_TOKENS (optional comma-separated tokens for rotation)
+  // - OAUTH_CLIENT_ID / OAUTH_CLIENT_SECRET (optional, for OAuth introspection)
+}
