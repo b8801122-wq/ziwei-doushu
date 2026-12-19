@@ -225,7 +225,21 @@ export async function handleWorkerRequest(
         authContext: { props: auth.props },
       });
 
-      const response = await mcpHandler(request, env, ctx);
+      // Some MCP HTTP clients (and probes) omit `text/event-stream` or send `*/*` on POST /mcp.
+      // Normalize Accept so Streamable HTTP transport does not reject them with 406.
+      let mcpRequest = request;
+      if (request.method === 'POST') {
+        const accept = request.headers.get('Accept') ?? '';
+        const hasJson = accept.includes('application/json');
+        const hasSse = accept.includes('text/event-stream');
+        if (!hasJson || !hasSse) {
+          const normalizedHeaders = new Headers(request.headers);
+          normalizedHeaders.set('Accept', 'application/json, text/event-stream');
+          mcpRequest = new Request(request, { headers: normalizedHeaders });
+        }
+      }
+
+      const response = await mcpHandler(mcpRequest, env, ctx);
       console.log(JSON.stringify({
         event: 'mcp_request',
         requestId,

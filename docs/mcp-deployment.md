@@ -1,12 +1,12 @@
 # 紫微斗數遠端 MCP Server 部署與驗證指南（Cloudflare Workers）
 
-本專案已提供可部署於 **Cloudflare Workers** 的遠端 MCP Server（`ziwei-doushu-mcp`），採用 **MCP Streamable HTTP** 傳輸協定，對外端點為：
+本專案已提供可部署於 **Cloudflare Workers** 的遠端 MCP Server（`ziwei-doushu`），採用 **MCP Streamable HTTP** 傳輸協定，對外端點為：
 
 ```text
-https://ziwei-doushu-mcp.<account>.workers.dev/mcp
+https://ziwei-doushu.<account>.workers.dev/mcp
 ```
 
-可直接作為 **Gemini 客戶端自訂 MCP 連接器**、MCP Inspector 或其他支援 Streamable HTTP 的 MCP 客戶端後端。
+可直接作為 **Gemini 網頁版自訂 MCP 連接器**、MCP Inspector 或其他支援 Streamable HTTP 的 MCP 客戶端後端。
 
 ---
 
@@ -30,7 +30,7 @@ https://ziwei-doushu-mcp.<account>.workers.dev/mcp
 
 ## 二、安全性與驗證設定（環境變數／Secrets）
 
-預設 `wrangler.jsonc` 設定 `AUTH_MODE = "bearer"`，且採 **Fail-Closed** 設計（未設定 Secret 時會回傳 `503` 而不會裸奔）。**請勿把任何金鑰寫死在程式碼或 `wrangler.jsonc`。**
+預設 `wrangler.jsonc` 設定 `AUTH_MODE = "none"`，以便 **Gemini 網頁版自訂連接器**（僅支援免驗證或完整 OAuth 2.1，不支援靜態 Bearer Header）可直接連線使用這 6 個只讀計算與古籍查詢工具。如需啟用驗證，可隨時透過環境變數切換為 `"bearer"` 或 `"oauth"`（**請勿把任何金鑰寫死在程式碼或 `wrangler.jsonc`**）。
 
 ### 方案 A：Bearer Token 模式（預設，適合 Gemini 自訂連接器與個人／團隊部署）
 1. 產生高強度隨機 Token（例如 32 bytes hex）：

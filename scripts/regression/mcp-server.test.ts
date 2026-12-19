@@ -271,6 +271,36 @@ async function main() {
   }
 }
 
+// ── 2b. Tokenless mode (AUTH_MODE="none") + Accept header normalization ──
+{
+  const openEnv = makeEnv({ AUTH_MODE: 'none', MCP_BEARER_TOKEN: undefined });
+  for (const accept of ['application/json', '*/*']) {
+    const openRes = await handleWorkerRequest(
+      new Request('https://ziwei-doushu.example.workers.dev/mcp', {
+        method: 'POST',
+        headers: {
+          Host: 'ziwei-doushu.example.workers.dev',
+          'Content-Type': 'application/json',
+          Accept: accept,
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: 99,
+          method: 'initialize',
+          params: {
+            protocolVersion: '2025-03-26',
+            capabilities: {},
+            clientInfo: { name: 'gemini-connector', version: '1.0.0' },
+          },
+        }),
+      }),
+      openEnv,
+      mockCtx,
+    );
+    assert.equal(openRes.status, 200, `AUTH_MODE=none with Accept:${accept} should return 200`);
+  }
+}
+
 // ── 3. Streamable HTTP MCP Protocol: initialize & tools/list ──────────────
 {
   const initRes = await mcpRpc(makeEnv(), 'initialize', {

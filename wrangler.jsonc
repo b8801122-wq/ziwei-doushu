@@ -1,7 +1,8 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "ziwei-doushu-mcp",
+  "name": "ziwei-doushu",
   "main": "mcp/index.ts",
+  "workers_dev": true,
   "compatibility_date": "2026-12-19",
   "compatibility_flags": ["nodejs_compat"],
   "alias": {
@@ -19,8 +20,8 @@
     }
   },
   "vars": {
-    // Supported modes: "bearer" (default, fail-closed) | "oauth" | "none"
-    "AUTH_MODE": "bearer",
+    // Supported modes: "none" (default, for Gemini Web Custom Apps) | "bearer" | "oauth"
+    "AUTH_MODE": "none",
     // Comma-separated allowed browser origins or "*"
     "CORS_ALLOWED_ORIGINS": "*"
     // Optional OAuth 2.1 non-secret settings (when AUTH_MODE="oauth"):

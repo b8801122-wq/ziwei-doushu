@@ -2,17 +2,6 @@ name: Deploy MCP Worker
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'mcp/**'
-      - 'lib/ziwei/**'
-      - 'lib/classics/**'
-      - 'lib/nihai/**'
-      - 'wrangler.jsonc'
-      - 'tsconfig.worker.json'
-      - 'package.json'
-      - 'package-lock.json'
 
 concurrency:
   group: deploy-mcp-worker
